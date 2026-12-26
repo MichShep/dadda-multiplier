@@ -1,0 +1,5 @@
+.DS_Store
+.venv/
+obj_dir/
+output/
+__pycache__/
