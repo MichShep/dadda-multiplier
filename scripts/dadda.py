@@ -119,11 +119,15 @@ class DaddaGeometry:
         mask = (1 << self.width) - 1
         assert total & mask == (self.a * self.b) & mask, f"got {total & mask}"
 
-    def reduce(self) -> None:
+    def reduce(self, verbose:bool=False) -> None:
         """
         The reduction algorithm
         """
-        for d in self.d_list:
+        if verbose:
+            print(f"Initial tree (max height {self.max_height})")
+            self.print_dots(True)
+
+        for stage, d in enumerate(self.d_list, start=1):
             for i in range(self.column_count):
                 while self.height(i) > d:
                     if self.height(i) == d + 1:
@@ -131,6 +135,10 @@ class DaddaGeometry:
                     else:
                         self.full_adder(i)
                 self.get_total()
+
+            if verbose:
+                print(f"\nRound {stage}/{len(self.d_list)} (max height {d})")
+                self.print_dots(True)
         self.final_add(True)
 
     def write_sv(self, out_path: Path) -> None:
@@ -357,6 +365,9 @@ if __name__ == "__main__":
 
     parser.add_argument("--signed", help="Treat A and B as two's complement", action="store_true")
 
+    parser.add_argument("-v", "--verbose", action="store_true",
+                        help="Print the dot tree before reducing and after each round")
+
     parser.add_argument("-o", "--output", type=Path, default=Path("generated_rtl"),
                         help="Output directory, or a file path ending in .sv "
                              "(default: %(default)s)")
@@ -368,7 +379,7 @@ if __name__ == "__main__":
     if geometry is None:
         exit(1)
     else:
-        geometry.reduce()
+        geometry.reduce(args.verbose)
 
         path = args.output
         if path.suffix != ".sv":

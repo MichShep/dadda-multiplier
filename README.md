@@ -24,10 +24,12 @@ make gen N=16 M=12 SIGNED=0
 Or call the script directly:
 
 ```
-python3 scripts/dadda.py N M A B [--signed] [-o OUTPUT]
+python3 scripts/dadda.py N M A B [--signed] [-v] [-o OUTPUT]
 ```
 
 `OUTPUT` is a directory or a `.sv` file path, and defaults to `generated_rtl`.
+
+`-v`/`--verbose` prints the dot tree before reducing and after each round. `T` and `F` are the value of each dot for the given `A` and `B`, and column 0 (the LSB) is on the left. In most explinations the LSB is on the right, so keep that in mind.
 
 The generated module needs the same adder modules in `rtl/`. Any changes to those modules i/o or name would require `scripts/dadda.py` to be updated.
 
