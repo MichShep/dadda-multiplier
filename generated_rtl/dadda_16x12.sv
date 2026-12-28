@@ -243,6 +243,7 @@ module dadda_16x12 (
 	full_adder u_22 (.a(AND_a9_b8), .b(AND_a10_b7), .cin(AND_a11_b6), .sum(s_22), .cout(c_22));
 	wire s_23, c_23;
 	full_adder u_23 (.a(AND_a7_b11), .b(AND_a8_b10), .cin(AND_a9_b9), .sum(s_23), .cout(c_23));
+	// --- Completed D #9
 	wire s_24, c_24;
 	half_adder u_24 (.a(AND_a0_b6), .b(AND_a1_b5), .sum(s_24), .cout(c_24));
 	wire s_25, c_25;
@@ -327,6 +328,7 @@ module dadda_16x12 (
 	full_adder u_64 (.a(AND_a12_b8), .b(AND_a13_b7), .cin(AND_a14_b6), .sum(s_64), .cout(c_64));
 	wire s_65, c_65;
 	full_adder u_65 (.a(AND_a10_b11), .b(AND_a11_b10), .cin(AND_a12_b9), .sum(s_65), .cout(c_65));
+	// --- Completed D #6
 	wire s_66, c_66;
 	half_adder u_66 (.a(AND_a0_b4), .b(AND_a1_b3), .sum(s_66), .cout(c_66));
 	wire s_67, c_67;
@@ -403,6 +405,7 @@ module dadda_16x12 (
 	full_adder u_102 (.a(AND_a14_b8), .b(AND_a15_b7), .cin(c_65), .sum(s_102), .cout(c_102));
 	wire s_103, c_103;
 	full_adder u_103 (.a(AND_a12_b11), .b(AND_a13_b10), .cin(AND_a14_b9), .sum(s_103), .cout(c_103));
+	// --- Completed D #4
 	wire s_104, c_104;
 	half_adder u_104 (.a(AND_a0_b3), .b(AND_a1_b2), .sum(s_104), .cout(c_104));
 	wire s_105, c_105;
@@ -447,6 +450,7 @@ module dadda_16x12 (
 	full_adder u_124 (.a(AND_a15_b8), .b(c_101), .cin(c_102), .sum(s_124), .cout(c_124));
 	wire s_125, c_125;
 	full_adder u_125 (.a(AND_a13_b11), .b(AND_a14_b10), .cin(AND_a15_b9), .sum(s_125), .cout(c_125));
+	// --- Completed D #3
 	wire s_126, c_126;
 	half_adder u_126 (.a(AND_a0_b2), .b(AND_a1_b1), .sum(s_126), .cout(c_126));
 	wire s_127, c_127;
@@ -495,6 +499,7 @@ module dadda_16x12 (
 	full_adder u_148 (.a(c_103), .b(c_124), .cin(s_125), .sum(s_148), .cout(c_148));
 	wire s_149, c_149;
 	full_adder u_149 (.a(AND_a14_b11), .b(AND_a15_b10), .cin(c_125), .sum(s_149), .cout(c_149));
+	// --- Completed D #2
 	wire [27:0] row_0 = {1'b0, AND_a15_b11, c_148, c_147, c_146, c_145, c_144, c_143, c_142, c_141, c_140, c_139, c_138, c_137, c_136, c_135, c_134, c_133, c_132, c_131, c_130, c_129, c_128, c_127, c_126, AND_a2_b0, AND_a0_b1, AND_a0_b0};
 	wire [27:0] row_1 = {1'b0, c_149, s_149, s_148, s_147, s_146, s_145, s_144, s_143, s_142, s_141, s_140, s_139, s_138, s_137, s_136, s_135, s_134, s_133, s_132, s_131, s_130, s_129, s_128, s_127, s_126, AND_a1_b0, 1'b0};
 	kogge_stone_adder #(

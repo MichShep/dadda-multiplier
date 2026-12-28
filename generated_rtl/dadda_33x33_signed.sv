@@ -1152,6 +1152,7 @@ module dadda_33x33_signed (
 	full_adder u_28 (.a(AND_a7_b29), .b(AND_a8_b28), .cin(AND_a9_b27), .sum(s_28), .cout(c_28));
 	wire s_29, c_29;
 	full_adder u_29 (.a(NAND_a5_b32), .b(AND_a6_b31), .cin(AND_a7_b30), .sum(s_29), .cout(c_29));
+	// --- Completed D #28
 	wire s_30, c_30;
 	half_adder u_30 (.a(AND_a0_b19), .b(AND_a1_b18), .sum(s_30), .cout(c_30));
 	wire s_31, c_31;
@@ -1512,6 +1513,7 @@ module dadda_33x33_signed (
 	full_adder u_208 (.a(AND_a16_b29), .b(AND_a17_b28), .cin(AND_a18_b27), .sum(s_208), .cout(c_208));
 	wire s_209, c_209;
 	full_adder u_209 (.a(NAND_a14_b32), .b(AND_a15_b31), .cin(AND_a16_b30), .sum(s_209), .cout(c_209));
+	// --- Completed D #19
 	wire s_210, c_210;
 	half_adder u_210 (.a(AND_a0_b13), .b(AND_a1_b12), .sum(s_210), .cout(c_210));
 	wire s_211, c_211;
@@ -1932,6 +1934,7 @@ module dadda_33x33_signed (
 	full_adder u_418 (.a(AND_a22_b29), .b(AND_a23_b28), .cin(AND_a24_b27), .sum(s_418), .cout(c_418));
 	wire s_419, c_419;
 	full_adder u_419 (.a(NAND_a20_b32), .b(AND_a21_b31), .cin(AND_a22_b30), .sum(s_419), .cout(c_419));
+	// --- Completed D #13
 	wire s_420, c_420;
 	half_adder u_420 (.a(AND_a0_b9), .b(AND_a1_b8), .sum(s_420), .cout(c_420));
 	wire s_421, c_421;
@@ -2292,6 +2295,7 @@ module dadda_33x33_signed (
 	full_adder u_598 (.a(AND_a26_b29), .b(AND_a27_b28), .cin(AND_a28_b27), .sum(s_598), .cout(c_598));
 	wire s_599, c_599;
 	full_adder u_599 (.a(NAND_a24_b32), .b(AND_a25_b31), .cin(AND_a26_b30), .sum(s_599), .cout(c_599));
+	// --- Completed D #9
 	wire s_600, c_600;
 	half_adder u_600 (.a(AND_a0_b6), .b(AND_a1_b5), .sum(s_600), .cout(c_600));
 	wire s_601, c_601;
@@ -2604,6 +2608,7 @@ module dadda_33x33_signed (
 	full_adder u_754 (.a(AND_a29_b29), .b(AND_a30_b28), .cin(AND_a31_b27), .sum(s_754), .cout(c_754));
 	wire s_755, c_755;
 	full_adder u_755 (.a(NAND_a27_b32), .b(AND_a28_b31), .cin(AND_a29_b30), .sum(s_755), .cout(c_755));
+	// --- Completed D #6
 	wire s_756, c_756;
 	half_adder u_756 (.a(AND_a0_b4), .b(AND_a1_b3), .sum(s_756), .cout(c_756));
 	wire s_757, c_757;
@@ -2832,6 +2837,7 @@ module dadda_33x33_signed (
 	full_adder u_868 (.a(AND_a31_b29), .b(NAND_a32_b28), .cin(c_755), .sum(s_868), .cout(c_868));
 	wire s_869, c_869;
 	full_adder u_869 (.a(NAND_a29_b32), .b(AND_a30_b31), .cin(AND_a31_b30), .sum(s_869), .cout(c_869));
+	// --- Completed D #4
 	wire s_870, c_870;
 	half_adder u_870 (.a(AND_a0_b3), .b(AND_a1_b2), .sum(s_870), .cout(c_870));
 	wire s_871, c_871;
@@ -2952,6 +2958,7 @@ module dadda_33x33_signed (
 	full_adder u_928 (.a(NAND_a32_b29), .b(c_867), .cin(c_868), .sum(s_928), .cout(c_928));
 	wire s_929, c_929;
 	full_adder u_929 (.a(NAND_a30_b32), .b(AND_a31_b31), .cin(NAND_a32_b30), .sum(s_929), .cout(c_929));
+	// --- Completed D #3
 	wire s_930, c_930;
 	half_adder u_930 (.a(AND_a0_b2), .b(AND_a1_b1), .sum(s_930), .cout(c_930));
 	wire s_931, c_931;
@@ -3076,6 +3083,7 @@ module dadda_33x33_signed (
 	full_adder u_990 (.a(c_869), .b(c_928), .cin(s_929), .sum(s_990), .cout(c_990));
 	wire s_991, c_991;
 	full_adder u_991 (.a(NAND_a31_b32), .b(NAND_a32_b31), .cin(c_929), .sum(s_991), .cout(c_991));
+	// --- Completed D #2
 	wire [65:0] row_0 = {1'b1, AND_a32_b32, c_990, c_989, c_988, c_987, c_986, c_985, c_984, c_983, c_982, c_981, c_980, c_979, c_978, c_977, c_976, c_975, c_974, c_973, c_972, c_971, c_970, c_969, c_968, c_967, c_966, c_965, c_964, c_963, c_962, c_961, c_960, c_959, c_958, c_957, c_956, c_955, c_954, c_953, c_952, c_951, c_950, c_949, c_948, c_947, c_946, c_945, c_944, c_943, c_942, c_941, c_940, c_939, c_938, c_937, c_936, c_935, c_934, c_933, c_932, c_931, c_930, AND_a2_b0, AND_a0_b1, AND_a0_b0};
 	wire [65:0] row_1 = {1'b0, c_991, s_991, s_990, s_989, s_988, s_987, s_986, s_985, s_984, s_983, s_982, s_981, s_980, s_979, s_978, s_977, s_976, s_975, s_974, s_973, s_972, s_971, s_970, s_969, s_968, s_967, s_966, s_965, s_964, s_963, s_962, s_961, s_960, s_959, s_958, s_957, s_956, s_955, s_954, s_953, s_952, s_951, s_950, s_949, s_948, s_947, s_946, s_945, s_944, s_943, s_942, s_941, s_940, s_939, s_938, s_937, s_936, s_935, s_934, s_933, s_932, s_931, s_930, AND_a1_b0, 1'b0};
 	kogge_stone_adder #(

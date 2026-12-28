@@ -129,6 +129,7 @@ module dadda_12x8_signed (
 	full_adder u_13 (.a(AND_a8_b4), .b(AND_a9_b3), .cin(AND_a10_b2), .sum(s_13), .cout(c_13));
 	wire s_14, c_14;
 	full_adder u_14 (.a(NAND_a6_b7), .b(AND_a7_b6), .cin(AND_a8_b5), .sum(s_14), .cout(c_14));
+	// --- Completed D #6
 	wire s_15, c_15;
 	half_adder u_15 (.a(AND_a0_b4), .b(AND_a1_b3), .sum(s_15), .cout(c_15));
 	wire s_16, c_16;
@@ -173,6 +174,7 @@ module dadda_12x8_signed (
 	full_adder u_35 (.a(AND_a10_b4), .b(NAND_a11_b3), .cin(c_14), .sum(s_35), .cout(c_35));
 	wire s_36, c_36;
 	full_adder u_36 (.a(NAND_a8_b7), .b(AND_a9_b6), .cin(AND_a10_b5), .sum(s_36), .cout(c_36));
+	// --- Completed D #4
 	wire s_37, c_37;
 	half_adder u_37 (.a(AND_a0_b3), .b(AND_a1_b2), .sum(s_37), .cout(c_37));
 	wire s_38, c_38;
@@ -201,6 +203,7 @@ module dadda_12x8_signed (
 	full_adder u_49 (.a(NAND_a11_b4), .b(c_34), .cin(c_35), .sum(s_49), .cout(c_49));
 	wire s_50, c_50;
 	full_adder u_50 (.a(NAND_a9_b7), .b(AND_a10_b6), .cin(NAND_a11_b5), .sum(s_50), .cout(c_50));
+	// --- Completed D #3
 	wire s_51, c_51;
 	half_adder u_51 (.a(AND_a0_b2), .b(AND_a1_b1), .sum(s_51), .cout(c_51));
 	wire s_52, c_52;
@@ -233,6 +236,7 @@ module dadda_12x8_signed (
 	full_adder u_65 (.a(c_36), .b(c_49), .cin(s_50), .sum(s_65), .cout(c_65));
 	wire s_66, c_66;
 	full_adder u_66 (.a(NAND_a10_b7), .b(NAND_a11_b6), .cin(c_50), .sum(s_66), .cout(c_66));
+	// --- Completed D #2
 	wire [19:0] row_0 = {1'b1, AND_a11_b7, c_65, c_64, c_63, c_62, c_61, c_60, c_59, c_58, c_57, c_56, c_55, c_54, c_53, c_52, c_51, AND_a2_b0, AND_a0_b1, AND_a0_b0};
 	wire [19:0] row_1 = {1'b0, c_66, s_66, s_65, s_64, s_63, s_62, s_61, s_60, s_59, s_58, s_57, s_56, s_55, s_54, s_53, s_52, s_51, AND_a1_b0, 1'b0};
 	kogge_stone_adder #(

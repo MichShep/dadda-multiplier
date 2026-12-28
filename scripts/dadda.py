@@ -135,6 +135,7 @@ class DaddaGeometry:
                     else:
                         self.full_adder(i)
                 self.get_total()
+            self.lines.append(f"\t// --- Completed D #{d}")
 
             if verbose:
                 print(f"\nRound {stage}/{len(self.d_list)} (max height {d})")
@@ -294,7 +295,6 @@ class DaddaGeometry:
         self.lines.append(f"\tfull_adder u_{adder_id} (.a({in_a}), .b({in_b}), .cin({in_c}),"+
                             f" .sum({s}), .cout({c_out}));"
                              )
-
     def final_add(self, use_ksa:bool=False) -> None:
         """
         Add the last two rows to get the product!
