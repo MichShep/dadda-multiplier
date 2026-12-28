@@ -17,7 +17,7 @@ class DaddaGeometry:
     """
     Handler of algorithm and DS for the Dadda Multiplier
     """
-    def __init__(self, n:int, m:int, a:int, b:int, signed:bool=False) -> None:
+    def __init__(self, n:int, m:int, a:int, b:int, signed:bool=False, pipeline:int=0) -> None:
         # Set Paramaters
         self.n      = n
         self.m      = m
@@ -25,6 +25,7 @@ class DaddaGeometry:
         self.b      = b
         self.signed = signed
         self.add_id = 0
+        self.ppln_id = 0
 
         self.lines = []
 
@@ -45,6 +46,23 @@ class DaddaGeometry:
         # Initialize DS
         self.get_d()
         self.init_dots()
+
+        # Exclude d == 2 (already registered before the KSA)
+        valid_d = [d for d in self.d_list if d != 2]
+        num_d = len(valid_d)
+
+        num_stages = min(pipeline, max(0, num_d - 1))
+        if pipeline > num_d - 1:
+            print(f"Warning: Asked for {pipeline} pipelined stages, however there are " +
+                  f"only {num_d - 1} internal stages. Clamping.")
+
+        num_slices = num_stages + 1
+        q, r = divmod(num_d, num_slices)
+        self.ppln_stages = [
+            valid_d[(i + 1) * q + min(i + 1, r) - 1]
+            for i in range(num_stages)
+        ]
+        self.is_ppln = num_stages > 0
 
     def get_d(self) -> list[int]:
         """
@@ -135,11 +153,18 @@ class DaddaGeometry:
                     else:
                         self.full_adder(i)
                 self.get_total()
-            self.lines.append(f"\t// --- Completed D #{d}")
+            self.lines.append(f"\n\t// --- Completed D #{d}\n")
+
+            if d in self.ppln_stages:
+                self.register()
 
             if verbose:
                 print(f"\nRound {stage}/{len(self.d_list)} (max height {d})")
                 self.print_dots(True)
+
+        if self.is_ppln: # register once at the end so KSA is right after pipe
+            self.register()
+
         self.final_add(True)
 
     def write_sv(self, out_path: Path) -> None:
@@ -148,16 +173,32 @@ class DaddaGeometry:
         """
         logic = "logic signed" if self.signed else "logic"
 
-        header = [
-            f"module {self.name} (",
-            f"\tinput  {logic} [{self.n - 1}:0] a,",
-            f"\tinput  {logic} [{self.m - 1}:0] b,",
-            f"\toutput {logic} [{self.width - 1}:0] p",
-            ");",
-        ]
+        if not self.is_ppln:
+            header = [
+                f"module {self.name} (",
+                f"\tinput  {logic} [{self.n - 1}:0] a,",
+                f"\tinput  {logic} [{self.m - 1}:0] b,",
+                f"\toutput {logic} [{self.width - 1}:0] p",
+                ");",
+            ]
+        else:
+            header = [
+                f"module {self.name} (",
+                 "\tinput  logic clock,",
+                 "\tinput  logic valid_in,\n",
+                f"\tinput  {logic} [{self.n - 1}:0] a,",
+                f"\tinput  {logic} [{self.m - 1}:0] b,",
+                f"\toutput {logic} [{self.width - 1}:0] p,\n",
+                 "\toutput logic valid_out",
+                ");",
+            ]
+
+        final_pipe = [
+            f"\n\tassign valid_out = valid_{self.ppln_id-1};"
+        ] if self.is_ppln else []
 
         with open(out_path, "w", encoding="utf-8") as f:
-            f.write("\n".join(header + self.lines + ["endmodule"]) + "\n")
+            f.write("\n".join(header + self.lines + final_pipe + ["endmodule"]) + "\n")
 
     def height(self, col: int) -> int:
         """
@@ -295,6 +336,36 @@ class DaddaGeometry:
         self.lines.append(f"\tfull_adder u_{adder_id} (.a({in_a}), .b({in_b}), .cin({in_c}),"+
                             f" .sum({s}), .cout({c_out}));"
                              )
+
+    def register(self) -> None:
+        """
+        Register all current wires in dot state
+        """
+        row, column = self.dots.shape
+
+        avoid = ["", "1'b1", "1'b0"]
+
+        declarations = [f"\tlogic valid_{self.ppln_id};"]
+
+        if self.ppln_id == 0:
+            assigns = [f"\t\tvalid_{self.ppln_id} <= valid_in;"]
+        else:
+            assigns = [f"\t\tvalid_{self.ppln_id} <= valid_{self.ppln_id-1};"]
+
+        for r in range(row):
+            for c in range(column):
+                if self.names[r,c] in avoid:
+                    continue
+                declarations.append(f"\tlogic reg_{self.names[r,c]};")
+                assigns.append(f"\t\treg_{self.names[r,c]} <= {self.names[r,c]};")
+                self.names[r,c] = f"reg_{self.names[r,c]}"
+        self.lines.extend(declarations)
+        self.lines.append(f"\talways_ff @( posedge clock) begin : Pipe_{self.ppln_id}")
+        self.lines.extend(assigns)
+        self.lines.append("\tend\n")
+
+        self.ppln_id += 1
+
     def final_add(self, use_ksa:bool=False) -> None:
         """
         Add the last two rows to get the product!
@@ -339,7 +410,8 @@ def check_operand(name:str, value:int, width:int, signed:bool) -> bool:
     print(f"Number {name} ({value}) must be in [{low}, {high}] for {width} bit {kind}")
     return False
 
-def check_args(n:int, m:int, a:int, b:int, signed:bool=False) -> Optional[DaddaGeometry]:
+def check_args(n:int, m:int, a:int, b:int,
+               signed:bool=False, pipeline:int=0) -> Optional[DaddaGeometry]:
     """
     Checks the parsed arguments for any logical errors and returns an intialized Dadda class
     """
@@ -352,7 +424,11 @@ def check_args(n:int, m:int, a:int, b:int, signed:bool=False) -> Optional[DaddaG
     if not check_operand("A", a, n, signed) or not check_operand("B", b, m, signed):
         return None
 
-    return DaddaGeometry(n, m, a, b, signed)
+    if pipeline < 0:
+        print(f"Arg pipeline ({pipeline}) must be a non-negative number")
+        return None
+
+    return DaddaGeometry(n, m, a, b, signed, pipeline)
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(
@@ -372,9 +448,12 @@ if __name__ == "__main__":
                         help="Output directory, or a file path ending in .sv "
                              "(default: %(default)s)")
 
+    parser.add_argument("-p", "--pipeline", type=int, default=0,
+                        help="Number of stages to pipeline the adder")
+
     args = parser.parse_args()
 
-    geometry = check_args(args.N, args.M, args.A, args.B, args.signed)
+    geometry = check_args(args.N, args.M, args.A, args.B, args.signed, args.pipeline)
 
     if geometry is None:
         exit(1)
